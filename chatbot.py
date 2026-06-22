@@ -6,8 +6,8 @@ from langchain_core.prompts import PromptTemplate
 def initialiser_chatbot():
     print("⏳ Chargement de la base vectorielle et du modèle d'IA...")
     
-    # 1. Recharger le même modèle d'embedding qu'à l'étape précédente
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    # 1. Recharger le même modèle d'embedding multilingue qu'à l'étape précédente (rag_engine.py)
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
     
     # 2. Se connecter à la base ChromaDB que vous avez enregistrée sur votre disque
     db = Chroma(persist_directory="./chroma_db", embedding_function=embeddings)

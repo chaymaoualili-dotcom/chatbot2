@@ -6,7 +6,9 @@ from langchain_huggingface import HuggingFaceEmbeddings
 
 def charger_donnees_kenzbladi():
     documents = []
-    chemin_fichier = r"C:\Users\pc\Desktop\KenzBladi_Chatbot\data\taxonomie_clean.json"
+    # Chemin relatif au script (au lieu d'un chemin codé en dur sur un PC spécifique),
+    # pour que le script fonctionne quel que soit l'endroit où le projet est cloné.
+    chemin_fichier = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "taxonomie_clean.json")
     
     with open(chemin_fichier, "r", encoding="utf-8") as f:
         taxonomies = json.load(f)
@@ -32,8 +34,10 @@ def charger_donnees_kenzbladi():
 def creer_base_vectorielle(documents):
     print("⏳ Initialisation du modèle d'IA (Embedding)... Merci de patienter...")
     
-    # On utilise un modèle léger et performant pour le français/multilingue
-    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/all-MiniLM-L6-v2")
+    # Modèle multilingue (FR/EN/AR, et raisonnablement robuste sur l'arabe dialectal écrit en arabe)
+    # au lieu du modèle anglophone all-MiniLM-L6-v2, pour que la recherche fonctionne
+    # peu importe la langue de la question (français, anglais, arabe, darija).
+    embeddings = HuggingFaceEmbeddings(model_name="sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2")
     
     print("⏳ Création de la base de données vectorielle Chroma... (Cela peut prendre 1 à 2 minutes la première fois)")
     
